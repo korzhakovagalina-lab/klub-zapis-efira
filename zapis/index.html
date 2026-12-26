@@ -671,7 +671,8 @@ color:var(--ten);background:var(--krem);font:400 18px/1.55 "Golos U7",system-ui,
 .u7 .zk .sogl{margin-top:12px;font-size:14px;line-height:1.45;color:#5F6152}
 .u7 .sogl a,.u7 footer a{text-decoration:underline!important}
 /* форма GetCourse внутри карточки */
-.u7 .zf{margin-top:16px;min-height:60px}
+.u7 .zf{margin-top:16px;min-height:270px}
+.u7 .zf.net{min-height:0}
 .u7 .zf .lt-block,.u7 .zf .lt-block-wrapper,.u7 .zf .my-container,.u7 .zf form,.u7 .zf .builder,.u7 .zf .form-content{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;float:none!important;left:0!important}
 .u7 .zf .builder:not(:has(.builder-item)){display:none!important}
 .u7 .zf .part-text,.u7 .zf .part-header,.u7 .zf .hidden,.u7 .zf .common-setting-link{display:none!important}
@@ -720,6 +721,7 @@ color:var(--ten);background:var(--krem);font:400 18px/1.55 "Golos U7",system-ui,
 .u7 .za .set{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:26px 64px;align-items:start}
 .u7 .za .tk{grid-column:1;grid-row:1}
 .u7 .za .ph{grid-column:1;grid-row:2;margin:0;height:360px;border-radius:32px;overflow:hidden;-webkit-mask:none;mask:none}
+.u7 .za .set:not(:has(.zk)) .ph{visibility:hidden}
 .u7 .za .ph img{object-position:50% 40%}
 .u7 .za .zk{grid-column:2;grid-row:1/3;margin:0;padding:36px 34px 32px;align-self:center}
 .u7 .za h1{font-size:clamp(42px,3.9vw,56px)}
@@ -774,7 +776,7 @@ function vMesto(id,sel,posle){var s=document.getElementById(id),n=0;if(!s)return
 (function t(){if(s.classList.contains('est'))return;
 var b=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(x){return !K.contains(x)})[0];
 if(b){s.textContent='';s.appendChild(b.closest('.lt-block')||b);s.classList.add('est');if(posle)posle(s);return}
-if(n++<80)setTimeout(t,250)})()}
+if(n++<80)setTimeout(t,250);else s.classList.add('net')})()}
 vMesto('u7zf','.lt-block form.lt-form',function(s){var k=s.querySelector('button[type=submit]');if(k){k.removeAttribute('style');k.textContent='Смотреть запись'}});
 vMesto('u7video','.lt-block.lt-video');
 $('[data-sv]').forEach(function(e,i){var t=e.getAttribute('data-sv'),k=document.createElement('button');k.type='button';k.className='svk';k.textContent=t;e.id=e.id||'u7sv'+i;e.classList.add('sv');k.setAttribute('aria-expanded',false);k.setAttribute('aria-controls',e.id);
